@@ -1,0 +1,72 @@
+.about-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  line-height: 1.75;
+}
+
+.about-wrapper h2 {
+  text-align: center;
+  margin: 4rem 0 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.skill-chips {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 2rem;
+}
+
+.skill-chips li {
+  list-style: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+}
+
+.show-plans-btn {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.show-plans-btn:hover {
+  background: var(--accent-dark);
+}
+
+.future-plans {
+  margin-top: 2rem;
+  animation: fadeInUp 0.5s ease forwards;
+  text-align: left;
+}
+
+.goals-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.goals-tagline span {
+  background: var(--card);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* fade in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

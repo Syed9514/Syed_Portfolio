@@ -1,0 +1,87 @@
+/* Basic reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  /* background-image: url('/public/assets/projects/bg-2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; */
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  
+}
+
+/* body.dark { background: #111; color: #fff; } */
+
+
+/* Light / Dark theme variables */
+:root {
+  --bg:   #f9fafb;
+  --text: #111827;
+  --card: #ffffff;
+  --accent: rgb(235, 12, 235);
+}
+
+.dark {
+  --bg:   #0d1117;
+  --text: #e5e7eb;
+  --card: #161b22;
+  --accent: rgb(235, 12, 235);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.section {
+  width: min(90%, 1100px);
+  margin-inline: auto;
+}
+
+[id]::before {
+  content: "";
+  display: block;
+  height: 64px;
+  margin-top: -64px;
+}
+
+/* Center‑expanding blob backdrop */
+.blob-center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vmax;          /* big enough to cover diagonally */
+  height: 100vmax;
+  background: url('/public/assets/blob-back.svg') no-repeat center/contain;
+  transform: translate(-50%, -50%) scale(0.2);  /* start small */
+  transform-origin: center;
+  opacity: 0.25;           /* keep text readable */
+  filter: blur(40px);      /* soft edges */
+  animation: blobPulse 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dark .blob-center {
+  background: url('/public/assets/blob-purple.svg');
+  opacity: 0.15;               /* slightly dimmer on dark */
+}
+
+@keyframes blobPulse {
+  /* 0% handled by initial transform */
+  100% {
+    transform: translate(-50%, -50%) scale(1.8); /* grows to fill */
+  }
+}

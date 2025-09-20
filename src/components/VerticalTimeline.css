@@ -1,0 +1,51 @@
+/* Container */
+.v-timeline {
+  position: relative;
+  padding-left: 2.5rem;     /* space for bullets */
+  margin: 3rem 0;
+}
+
+/* Vertical line */
+.v-line {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent, #2563eb);
+}
+
+/* Items */
+.v-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+
+  /* START hidden */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Bullet */
+.v-item::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent, #2563eb);
+}
+
+/* Date text */
+.v-date {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Visible state added by JS */
+.v-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
